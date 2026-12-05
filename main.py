@@ -75,16 +75,16 @@ def qs(b,sd,al,be,nc,pl,py):
 def sr(b,sd,d,al,be,nc,pl,py):
  global N;N+=1
  if N>LIM:raise B
- mv=gn(b,sd)
  if nc>=40:return 0
- if not mv:return-100000+py
  if pl>=400:return 0
  if d<=0:return qs(b,sd,al,be,nc,pl,py)
- k=(bytes(b),sd,nc);e=T.get(k)
+ k=(bytes(b),sd,nc*(nc>19));e=T.get(k)
  if e and e[0]>=d:
   if e[1]==0:return e[2]
   if e[1]==1 and e[2]>=be:return e[2]
   if e[1]==2 and e[2]<=al:return e[2]
+ mv=gn(b,sd)
+ if not mv:return-100000+py
  mv.sort(key=lambda m:99999 if e and m==e[3] else 1000*len(m[1])+H[sd][m[0][0]*32+m[0][-1]],reverse=True)
  ao=al;v=-1000000;bm=None
  for m in mv:
@@ -118,7 +118,7 @@ def pos(s):
  for i,c in enumerate(s.split()[0]):b[i]=".bBwW".index(c)
  return b
 def fmt(m):return"".join(NM[s]for s in m[0])
-UD=0;TOT=22000000
+UD=0;TOT=28000000
 while True:
  g=post("/game",{})
  if g["status"]=="done":break
@@ -128,7 +128,7 @@ while True:
   if {fmt(m)for m in mv}!={*g["legal_moves"]}:
    m2=max(g["legal_moves"],key=lambda x:(len(x)//2-1,x))
    g=post("/move",{"game":g["game"],"move":m2});continue
-  LIM=max(1200,min(100000,(TOT-UD)//max(1,(25-g["game"])*55)));N=0
+  LIM=max(1200,min(120000,(TOT-UD)//max(1,(25-g["game"])*55)));N=0
   m=th(b,sd,nc,pl);UD+=N
   g=post("/move",{"game":g["game"],"move":fmt(m)})
 print("done",file=sys.stderr)
